@@ -1,0 +1,30 @@
+openapi: 3.0.0
+info:
+  title: Anime Stream API
+  version: 1.0.0
+  description: API for anime metadata and streaming links.
+servers:
+  - url: https://your-api-domain.com/api
+paths:
+  /info:
+    get:
+      summary: Get Anime Info
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          example: one-piece-100
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  results:
+                    type: object
